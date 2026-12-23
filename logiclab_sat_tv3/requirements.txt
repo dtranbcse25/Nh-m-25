@@ -1,0 +1,7 @@
+pytest>=8.0
+pytest-cov>=5.0
+hypothesis>=6.100
+python-sat>=1.8     # chỉ dùng đối chứng MiniSat trong thực nghiệm (R1)
+mypy>=1.10
+mutmut>=2.4         # kiểm thử đột biến (R3)
+matplotlib>=3.8      # chỉ để vẽ biểu đồ thực nghiệm (không thuộc lõi, R1)
