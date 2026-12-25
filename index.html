@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogicLab Cute ✨ Phân Tích Công Thức Logic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #ffe4f1 0%, #ede4ff 35%, #d9f7ff 70%, #fff4cc 100%);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(255, 255, 255, 0.95);
+      --text-main: #4a3b5c;
+      --text-soft: #7f6f92;
+      --pink: #ff7eb6;
+      --pink-dark: #f05a9b;
+      --purple: #9b87f5;
+      --mint: #5dd3b3;
+      --butter: #ffd166;
+      --sky: #70c1ff;
+      --danger: #ff6b81;
+      --shadow: 0 12px 30px rgba(155, 135, 245, 0.18);
+      --input-bg: #fff9fc;
+      --table-stripe: #faf5ff;
+      --node-stroke: #cbb8f7;
+    }
+
+    body.dark {
+      --bg-grad: linear-gradient(135deg, #1e1830 0%, #261e40 50%, #19263d 100%);
+      --card-bg: rgba(40, 32, 64, 0.88);
+      --card-border: rgba(155, 135, 245, 0.25);
+      --text-main: #f4eeff;
+      --text-soft: #c4b5e0;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --input-bg: #2e244a;
+      --table-stripe: rgba(255, 255, 255, 0.04);
+      --node-stroke: #7c67b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      background: linear-gradient(90deg, #ff6fa5, #9b87f5, #48b9f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    button {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    button:active { transform: scale(0.92); }
+
+    .btn-theme {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 2px solid var(--card-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--card-border);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    /* Input Area */
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    #exprInput {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 2.5px solid #e4d4ff;
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #exprInput:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 126, 182, 0.22);
+    }
+
+    .btn-go {
+      background: linear-gradient(135deg, #ff7eb6, #ff99c8);
+      color: white;
+      padding: 14px 26px;
+      border-radius: 18px;
+      font-size: 1.05rem;
+      font-family: 'Fredoka', sans-serif;
+      box-shadow: 0 6px 18px rgba(255, 126, 182, 0.45);
+    }
+
+    .btn-go:hover { transform: translateY(-2px) scale(1.03); }
+
+    /* Keypad */
+    .keypad {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .key {
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      background: #f5efff;
+      color: #6b4fa8;
+      border: 1.5px solid #e2d4ff;
+    }
+
+    body.dark .key {
+      background: #382c59;
+      color: #e8dcff;
+      border-color: #544382;
+    }
+
+    .key.op { background: #ffe8f2; color: #d63c82; border-color: #ffc2dc; }
+    body.dark .key.op { background: #4d2942; color: #ffadd2; border-color: #7d4069; }
+    .key.clear { background: #fff0d6; color: #b86f00; border-color: #ffd89b; }
+    body.dark .key.clear { background: #4a3a1e; color: #ffd166; border-color: #7a5f2d; }
+
+    .key:hover { transform: translateY(-2px); }
+
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(93, 211, 179, 0.18);
+      color: #1f8a70;
+      font-size: 0.85rem;
+    }
+    body.dark .chip { color: #7ef0d1; background: rgba(93, 211, 179, 0.22); }
+
+    /* Error Box */
+    #errorBox {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: #ffe3e8;
+      color: #c92a42;
+      font-weight: 700;
+      border: 2px solid #ffb3c1;
+    }
+
+    /* Stats Banner */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-pill {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { font-size: 0.8rem; color: var(--text-soft); font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; margin-top: 4px; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sec-head h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      background: rgba(155, 135, 245, 0.14);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .pill-switch button {
+      background: transparent;
+      color: var(--text-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .pill-switch button.active {
+      background: white;
+      color: #7c5ce6;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Tree View */
+    #treeCanvas {
+      width: 100%;
+      overflow-x: auto;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    #treeText {
+      display: none;
+      background: var(--input-bg);
+      padding: 16px;
+      border-radius: 16px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.95rem;
+      white-space: pre;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+
+    /* Table */
+    .table-wrap {
+      max-height: 380px;
+      overflow: auto;
+      border-radius: 18px;
+      border: 2px solid #ebe1ff;
+    }
+
+    body.dark .table-wrap { border-color: #46386e; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(90deg, #ff99c8, #b8a4ff);
+      color: white;
+      padding: 12px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+    }
+
+    tbody tr:nth-child(even) { background: var(--table-stripe); }
+    tbody td { padding: 10px; border-bottom: 1px solid rgba(155, 135, 245, 0.14); }
+    tbody tr:hover { background: rgba(255, 126, 182, 0.12); }
+
+    .btn-csv {
+      background: linear-gradient(135deg, #5dd3b3, #48c6a4);
+      color: white;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    /* Sparkle particles */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.2rem;
+      animation: pop 0.8s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes pop {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>✨ LogicLab Cute</h1>
+        <p>Soi công thức logic siêu xinh — Cây cú pháp & Bảng chân lý 🌸</p>
+      </div>
+      <button class="btn-theme" id="themeBtn" onclick="toggleTheme()">🌙 Đêm Sao Băng</button>
+    </header>
+
+    <!-- Input Card -->
+    <div class="card">
+      <div class="input-row">
+        <input id="exprInput" type="text" placeholder="Nhập công thức nè, ví dụ: (A & B) -> C" value="(A & B) -> (A | C)" />
+        <button class="btn-go" id="goBtn" onclick="analyze(true)">✨ Soi ngay!</button>
+      </div>
+
+      <div class="keypad">
+        <button class="key" onclick="ins('A')">A</button>
+        <button class="key" onclick="ins('B')">B</button>
+        <button class="key" onclick="ins('C')">C</button>
+        <button class="key" onclick="ins('D')">D</button>
+        <button class="key op" onclick="ins(' ¬ ')">¬ Phủ định</button>
+        <button class="key op" onclick="ins(' ∧ ')">∧ Và</button>
+        <button class="key op" onclick="ins(' ∨ ')">∨ Hoặc</button>
+        <button class="key op" onclick="ins(' → ')">→ Kéo theo</button>
+        <button class="key op" onclick="ins(' ↔ ')">↔ Tương đương</button>
+        <button class="key" onclick="ins('(')">(</button>
+        <button class="key" onclick="ins(')')">)</button>
+        <button class="key clear" onclick="clearInput()">🧹 Xóa</button>
+      </div>
+
+      <div class="examples">
+        <span>Ví dụ nhanh:</span>
+        <button class="chip" onclick="setEx('A | !A')">Hằng đúng ✨</button>
+        <button class="chip" onclick="setEx('A & !A')">Hằng sai 💔</button>
+        <button class="chip" onclick="setEx('(A -> B) <-> (!A | B)')">De Morgan / Tương đương</button>
+        <button class="chip" onclick="setEx('(A & B) -> C')">3 biến</button>
+      </div>
+
+      <div id="errorBox"></div>
+    </div>
+
+    <!-- Result Area -->
+    <div id="results" style="display:none;">
+      <div class="stats-grid">
+        <div class="stat-pill">
+          <div class="stat-label">Phân loại</div>
+          <div class="stat-val" id="statClass">-</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Số biến</div>
+          <div class="stat-val" id="statVars">-</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Số dòng (2ⁿ)</div>
+          <div class="stat-val" id="statRows">-</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Tỉ lệ Đúng / Sai</div>
+          <div class="stat-val" id="statRatio">-</div>
+        </div>
+      </div>
+
+      <!-- Syntax Tree Card -->
+      <div class="card">
+        <div class="sec-head">
+          <h2>🌳 Cây cú pháp (Syntax Tree)</h2>
+          <div class="pill-switch">
+            <button id="tabSvg" class="active" onclick="switchTree('svg')">Bong bóng SVG</button>
+            <button id="tabTxt" onclick="switchTree('txt')">Dạng chữ (CLI)</button>
+          </div>
+        </div>
+        <div id="treeCanvas"></div>
+        <pre id="treeText"></pre>
+      </div>
+
+      <!-- Truth Table Card -->
+      <div class="card">
+        <div class="sec-head">
+          <h2>📋 Bảng chân lý (Truth Table)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="pill-switch">
+              <button id="fmtEmoji" class="active" onclick="setFmt('emoji')">✅ / ❌</button>
+              <button id="fmtVN" onclick="setFmt('vn')">Đ / S</button>
+              <button id="fmtBin" onclick="setFmt('bin')">1 / 0</button>
+            </div>
+            <button class="btn-csv" onclick="exportCSV()">⬇️ Tải CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="truthTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lastData = null;
+    let tableFmt = 'emoji';
+
+    // Theme
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Sáng Kẹo Ngọt' : '🌙 Đêm Sao Băng';
+      if (lastData) drawTreeSVG(lastData.ast);
+    }
+
+    function ins(str) {
+      const el = document.getElementById('exprInput');
+      const s = el.selectionStart, e = el.selectionEnd;
+      el.value = el.value.slice(0, s) + str + el.value.slice(e);
+      el.focus();
+      el.setSelectionRange(s + str.length, s + str.length);
+    }
+
+    function clearInput() {
+      document.getElementById('exprInput').value = '';
+      document.getElementById('exprInput').focus();
+    }
+
+    function setEx(ex) {
+      document.getElementById('exprInput').value = ex;
+      analyze(true);
+    }
+
+    // Sparkle burst effect
+    function burst(el) {
+      const rect = el.getBoundingClientRect();
+      const icons = ['✨', '🌸', '💖', '⭐', '🍭'];
+      for (let i = 0; i < 12; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'sparkle';
+        sp.textContent = icons[i % icons.length];
+        sp.style.left = (rect.left + rect.width / 2) + 'px';
+        sp.style.top = (rect.top + rect.height / 2) + 'px';
+        const angle = (Math.PI * 2 * i) / 12;
+        const dist = 45 + Math.random() * 55;
+        sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        sp.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 820);
+      }
+    }
+
+    // Tokenizer & Recursive Descent Parser
+    function tokenize(input) {
+      const tokens = [];
+      let i = 0;
+      while (i < input.length) {
+        const ch = input[i];
+        if (/\s/.test(ch)) { i++; continue; }
+        if (input.startsWith('<->', i) || input.startsWith('<=>', i)) { tokens.push({ t: 'IFF', v: '↔' }); i += 3; continue; }
+        if (input.startsWith('->', i) || input.startsWith('=>', i)) { tokens.push({ t: 'IMP', v: '→' }); i += 2; continue; }
+        if (ch === '↔') { tokens.push({ t: 'IFF', v: '↔' }); i++; continue; }
+        if (ch === '→') { tokens.push({ t: 'IMP', v: '→' }); i++; continue; }
+        if (ch === '!' || ch === '~' || ch === '¬') { tokens.push({ t: 'NOT', v: '¬' }); i++; continue; }
+        if (ch === '&' || ch === '^' || ch === '∧') { tokens.push({ t: 'AND', v: '∧' }); i++; continue; }
+        if (ch === '|' || ch === '∨') { tokens.push({ t: 'OR', v: '∨' }); i++; continue; }
+        if (ch === '(') { tokens.push({ t: 'LP', v: '(' }); i++; continue; }
+        if (ch === ')') { tokens.push({ t: 'RP', v: ')' }); i++; continue; }
+        if (/[A-Za-z]/.test(ch)) {
+          let word = '';
+          while (i < input.length && /[A-Za-z0-9_]/.test(input[i])) word += input[i++];
+          const up = word.toUpperCase();
+          if (up === 'NOT') tokens.push({ t: 'NOT', v: '¬' });
+          else if (up === 'AND') tokens.push({ t: 'AND', v: '∧' });
+          else if (up === 'OR' || word === 'v') tokens.push({ t: 'OR', v: '∨' });
+          else tokens.push({ t: 'VAR', v: up });
+          continue;
+        }
+        throw new Error(`Ký tự lạ "${ch}" ở vị trí ${i + 1} nè!`);
+      }
+      return tokens;
+    }
+
+    function parse(input) {
+      const tokens = tokenize(input);
+      if (!tokens.length) throw new Error('Bạn chưa nhập công thức nào cả!');
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const next = () => tokens[pos++];
+
+      function parseIff() {
+        let left = parseImp();
+        while (peek() && peek().t === 'IFF') { next(); left = { t: 'OP', v: '↔', l: left, r: parseImp() }; }
+        return left;
+      }
+      function parseImp() {
+        let left = parseOr();
+        if (peek() && peek().t === 'IMP') { next(); return { t: 'OP', v: '→', l: left, r: parseImp() }; }
+        return left;
+      }
+      function parseOr() {
+        let left = parseAnd();
+        while (peek() && peek().t === 'OR') { next(); left = { t: 'OP', v: '∨', l: left, r: parseAnd() }; }
+        return left;
+      }
+      function parseAnd() {
+        let left = parseNot();
+        while (peek() && peek().t === 'AND') { next(); left = { t: 'OP', v: '∧', l: left, r: parseNot() }; }
+        return left;
+      }
+      function parseNot() {
+        if (peek() && peek().t === 'NOT') { next(); return { t: 'NOT', v: '¬', c: parseNot() }; }
+        return parsePrimary();
+      }
+      function parsePrimary() {
+        const tk = peek();
+        if (!tk) throw new Error('Thiếu biến hoặc dấu ngoặc ở cuối rồi nè!');
+        if (tk.t === 'VAR') { next(); return { t: 'VAR', v: tk.v }; }
+        if (tk.t === 'LP') {
+          next();
+          const node = parseIff();
+          if (!peek() || peek().t !== 'RP') throw new Error('Thiếu dấu ngoặc đóng ")" rồi!');
+          next();
+          return node;
+        }
+        throw new Error(`Không hiểu ký hiệu "${tk.v}" ở đây!`);
+      }
+
+      const ast = parseIff();
+      if (pos < tokens.length) throw new Error(`Thừa ký hiệu "${tokens[pos].v}" rồi nè!`);
+      return ast;
+    }
+
+    function getVars(node, set = new Set()) {
+      if (node.t === 'VAR') set.add(node.v);
+      else if (node.t === 'NOT') getVars(node.c, set);
+      else { getVars(node.l, set); getVars(node.r, set); }
+      return [...set].sort();
+    }
+
+    function evalAST(node, env) {
+      if (node.t === 'VAR') return env[node.v];
+      if (node.t === 'NOT') return !evalAST(node.c, env);
+      const l = evalAST(node.l, env), r = evalAST(node.r, env);
+      if (node.v === '∧') return l && r;
+      if (node.v === '∨') return l || r;
+      if (node.v === '→') return !l || r;
+      if (node.v === '↔') return l === r;
+    }
+
+    function astToText(node, prefix = '', isLast = true) {
+      let line = prefix + (prefix ? (isLast ? '└── ' : '├── ') : '') + node.v + '\n';
+      const nextPre = prefix + (prefix ? (isLast ? '    ' : '│   ') : '');
+      if (node.t === 'NOT') line += astToText(node.c, nextPre, true);
+      else if (node.t === 'OP') {
+        line += astToText(node.l, nextPre, false);
+        line += astToText(node.r, nextPre, true);
+      }
+      return line;
+    }
+
+    // SVG Tree Layout
+    function drawTreeSVG(ast) {
+      let xCounter = 0;
+      const dx = 68, dy = 74;
+      const nodes = [], edges = [];
+
+      function layout(n, depth) {
+        if (n.t === 'VAR') {
+          const x = xCounter++ * dx + 45;
+          const y = depth * dy + 40;
+          const obj = { x, y, v: n.v, t: n.t };
+          nodes.push(obj);
+          return obj;
+        }
+        if (n.t === 'NOT') {
+          const child = layout(n.c, depth + 1);
+          const obj = { x: child.x, y: depth * dy + 40, v: n.v, t: n.t };
+          nodes.push(obj);
+          edges.push([obj, child]);
+          return obj;
+        }
+        const left = layout(n.l, depth + 1);
+        const right = layout(n.r, depth + 1);
+        const obj = { x: (left.x + right.x) / 2, y: depth * dy + 40, v: n.v, t: n.t };
+        nodes.push(obj);
+        edges.push([obj, left], [obj, right]);
+        return obj;
+      }
+
+      layout(ast, 0);
+      const maxX = Math.max(...nodes.map(n => n.x)) + 45;
+      const maxY = Math.max(...nodes.map(n => n.y)) + 40;
+      const isDark = document.body.classList.contains('dark');
+      const stroke = isDark ? '#7c67b8' : '#cbb8f7';
+
+      let svg = `<svg width="${maxX}" height="${maxY}" viewBox="0 0 ${maxX} ${maxY}">`;
+      for (const [p, c] of edges) {
+        const midY = (p.y + c.y) / 2;
+        svg += `<path d="M ${p.x} ${p.y} C ${p.x} ${midY}, ${c.x} ${midY}, ${c.x} ${c.y}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>`;
+      }
+      for (const n of nodes) {
+        const fill = n.t === 'VAR' ? '#5dd3b3' : (n.t === 'NOT' ? '#ff7eb6' : '#9b87f5');
+        svg += `<g><circle cx="${n.x}" cy="${n.y}" r="22" fill="${fill}" stroke="#fff" stroke-width="3"/>`;
+        svg += `<text x="${n.x}" y="${n.y + 6}" text-anchor="middle" fill="#fff" font-family="Fredoka, sans-serif" font-size="18" font-weight="600">${n.v}</text></g>`;
+      }
+      svg += `</svg>`;
+      document.getElementById('treeCanvas').innerHTML = svg;
+    }
+
+    function switchTree(mode) {
+      document.getElementById('tabSvg').classList.toggle('active', mode === 'svg');
+      document.getElementById('tabTxt').classList.toggle('active', mode === 'txt');
+      document.getElementById('treeCanvas').style.display = mode === 'svg' ? 'block' : 'none';
+      document.getElementById('treeText').style.display = mode === 'txt' ? 'block' : 'none';
+    }
+
+    function fmtVal(b) {
+      if (tableFmt === 'emoji') return b ? '✅' : '❌';
+      if (tableFmt === 'vn') return b ? 'Đ' : 'S';
+      return b ? '1' : '0';
+    }
+
+    function setFmt(f) {
+      tableFmt = f;
+      document.getElementById('fmtEmoji').classList.toggle('active', f === 'emoji');
+      document.getElementById('fmtVN').classList.toggle('active', f === 'vn');
+      document.getElementById('fmtBin').classList.toggle('active', f === 'bin');
+      if (lastData) renderTable(lastData.vars, lastData.rows, lastData.expr);
+    }
+
+    function renderTable(vars, rows, expr) {
+      let html = '<thead><tr>';
+      vars.forEach(v => html += `<th>${v}</th>`);
+      html += `<th>${expr}</th></tr></thead><tbody>`;
+      rows.forEach(r => {
+        html += '<tr>';
+        vars.forEach(v => html += `<td>${fmtVal(r.env[v])}</td>`);
+        html += `<td><strong>${fmtVal(r.res)}</strong></td></tr>`;
+      });
+      html += '</tbody>';
+      document.getElementById('truthTable').innerHTML = html;
+    }
+
+    function exportCSV() {
+      if (!lastData) return;
+      const { vars, rows, expr } = lastData;
+      const header = [...vars, `"${expr}"`].join(',');
+      const lines = rows.map(r => [...vars.map(v => r.env[v] ? 1 : 0), r.res ? 1 : 0].join(','));
+      const blob = new Blob([[header, ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bang_chan_ly.csv';
+      a.click();
+    }
+
+    function analyze(doBurst = false) {
+      const expr = document.getElementById('exprInput').value.trim();
+      const errBox = document.getElementById('errorBox');
+      try {
+        const ast = parse(expr);
+        const vars = getVars(ast);
+        if (vars.length > 7) throw new Error('Nhiều biến quá (>7 biến) máy lag đó, thử ít hơn nha!');
+
+        const total = 1 << vars.length;
+        const rows = [];
+        let trueCount = 0;
+
+        for (let i = 0; i < total; i++) {
+          const env = {};
+          vars.forEach((v, idx) => env[v] = Boolean((i >> (vars.length - 1 - idx)) & 1));
+          const res = evalAST(ast, env);
+          if (res) trueCount++;
+          rows.push({ env, res });
+        }
+
+        const cls = trueCount === total ? 'Hằng đúng ✨' : (trueCount === 0 ? 'Hằng sai 💔' : 'Tiếp liên 🌸');
+        document.getElementById('statClass').textContent = cls;
+        document.getElementById('statVars').textContent = vars.join(', ') || '0';
+        document.getElementById('statRows').textContent = total;
+        document.getElementById('statRatio').textContent = `${trueCount} / ${total - trueCount}`;
+
+        lastData = { ast, vars, rows, expr };
+        drawTreeSVG(ast);
+        document.getElementById('treeText').textContent = astToText(ast);
+        renderTable(vars, rows, expr);
+
+        errBox.style.display = 'none';
+        document.getElementById('results').style.display = 'block';
+        if (doBurst) burst(document.getElementById('goBtn'));
+      } catch (e) {
+        errBox.textContent = 'Ối dồi ôi! ' + e.message;
+        errBox.style.display = 'block';
+        document.getElementById('results').style.display = 'none';
+      }
+    }
+
+    document.getElementById('exprInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') analyze(true);
+    });
+
+    analyze(false);
+  </script>
+</body>
+</html>
